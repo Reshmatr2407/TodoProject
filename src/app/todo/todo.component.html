@@ -1,0 +1,24 @@
+<div class="container" style="max-width:500px;margin:auto;">
+    <h2>To-Do App</h2>
+    <!-------------------input section------------------------>
+    <div>
+        <input [(ngModel)]="newTask" placeholder="Enter task title"/>
+        <br>
+        <br>
+         <input [(ngModel)]="newDescription" placeholder="Enter description"/>
+         <br>
+         <br>
+         <button (click)="addTodo()">Add</button>
+    </div>
+<!--------------------------Task List-------------------------------->
+<ul>
+    <li *ngFor="let todo of todos">
+        <input type="checkbox" [checked]="todo.isCompleted" (change)="completeTodo(todo.id)"/>
+        <span [style.text-decoration]="todo.isCompleted? 'line-through':'none'">
+            <b> {{todo.title}}</b> - {{todo.description}}
+        </span>
+
+    </li>
+</ul>
+</div>
+
